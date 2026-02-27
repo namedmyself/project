@@ -1,0 +1,201 @@
+2026-02-26 17:30:04 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:30:04 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:30:04 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:30:04 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.32.235:5000
+2026-02-26 17:30:04 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 17:30:04 - werkzeug - INFO -  * Restarting with stat
+2026-02-26 17:30:06 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:30:06 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:30:06 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:30:06 - werkzeug - WARNING -  * Debugger is active!
+2026-02-26 17:30:07 - werkzeug - INFO -  * Debugger PIN: 132-769-327
+2026-02-26 17:30:24 - __main__ - INFO - Health check endpoint accessed
+2026-02-26 17:30:24 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:30:24] "GET /health HTTP/1.1" 200 -
+2026-02-26 17:30:43 - __main__ - INFO - Login page accessed
+2026-02-26 17:30:43 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:30:43] "HEAD /login HTTP/1.1" 200 -
+2026-02-26 17:30:53 - __main__ - INFO - Login page accessed
+2026-02-26 17:30:53 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:30:53] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:30:53 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:30:53] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:30:54 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:30:54] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:31:10 - __main__ - INFO - Index page accessed
+2026-02-26 17:31:10 - __main__ - INFO - Unauthenticated access to home page, redirecting to login
+2026-02-26 17:31:10 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:31:10] "[32mHEAD / HTTP/1.1[0m" 302 -
+2026-02-26 17:31:25 - __main__ - INFO - Login page accessed
+2026-02-26 17:31:25 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:31:25] "[36mGET /login HTTP/1.1[0m" 304 -
+2026-02-26 17:31:25 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:31:25] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:31:25 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:31:25] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:31:34 - __main__ - INFO - Login page accessed
+2026-02-26 17:31:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:31:34] "[36mGET /login HTTP/1.1[0m" 304 -
+2026-02-26 17:31:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:31:34] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:31:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:31:34] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:32:53 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:32:53 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:32:53 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:32:53 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.32.235:5000
+2026-02-26 17:32:53 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 17:32:53 - werkzeug - INFO -  * Restarting with stat
+2026-02-26 17:32:55 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:32:55 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:32:55 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:32:55 - werkzeug - WARNING -  * Debugger is active!
+2026-02-26 17:32:55 - werkzeug - INFO -  * Debugger PIN: 132-769-327
+2026-02-26 17:37:16 - __main__ - INFO - Login page accessed
+2026-02-26 17:37:16 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:37:16] "HEAD /login HTTP/1.1" 200 -
+2026-02-26 17:47:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:47:33] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-26 17:47:51 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:47:51] "GET /api/auth/check_session HTTP/1.1" 200 -
+2026-02-26 17:49:17 - __main__ - INFO - Index page accessed
+2026-02-26 17:49:17 - __main__ - INFO - Unauthenticated access to home page, redirecting to login
+2026-02-26 17:49:17 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:17] "[32mGET / HTTP/1.1[0m" 302 -
+2026-02-26 17:49:17 - __main__ - INFO - Login page accessed
+2026-02-26 17:49:17 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:17] "[36mGET /login HTTP/1.1[0m" 304 -
+2026-02-26 17:49:17 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:17] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:49:18 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:18] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:49:33 - __main__ - INFO - Login page accessed
+2026-02-26 17:49:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:33] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:49:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:33] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:49:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:33] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:49:33 - __main__ - INFO - Login page accessed
+2026-02-26 17:49:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:33] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:49:33 - __main__ - INFO - Login page accessed
+2026-02-26 17:49:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:33] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:49:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:33] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:49:33 - __main__ - WARNING - 404 error: http://localhost:5000/favicon.ico
+2026-02-26 17:49:33 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:33] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-02-26 17:49:34 - __main__ - INFO - Login page accessed
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:49:34 - __main__ - INFO - Login page accessed
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:49:34 - __main__ - WARNING - 404 error: http://localhost:5000/favicon.ico
+2026-02-26 17:49:34 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-02-26 17:49:46 - __main__ - INFO - Login page accessed
+2026-02-26 17:49:46 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:46] "[36mGET /login HTTP/1.1[0m" 304 -
+2026-02-26 17:49:46 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:46] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:49:47 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:49:47] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:55:17 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:55:17 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:55:17 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:55:17 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.32.235:5000
+2026-02-26 17:55:17 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 17:55:17 - werkzeug - INFO -  * Restarting with stat
+2026-02-26 17:55:19 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:55:19 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:55:19 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:55:19 - werkzeug - WARNING -  * Debugger is active!
+2026-02-26 17:55:19 - werkzeug - INFO -  * Debugger PIN: 132-769-327
+2026-02-26 17:55:31 - __main__ - INFO - Login page accessed
+2026-02-26 17:55:31 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:55:31] "[36mGET /login HTTP/1.1[0m" 304 -
+2026-02-26 17:55:31 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:55:31] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:55:31 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:55:31] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:56:13 - __main__ - INFO - Login page accessed
+2026-02-26 17:56:13 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:13] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:56:13 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:13] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:56:14 - __main__ - INFO - Login page accessed
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:56:14 - __main__ - INFO - Login page accessed
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:56:14 - __main__ - WARNING - 404 error: http://localhost:5000/favicon.ico
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:56:14 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:56:14] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:58:07 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:58:07 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:58:07 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:58:07 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.32.235:5000
+2026-02-26 17:58:07 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 17:58:07 - werkzeug - INFO -  * Restarting with stat
+2026-02-26 17:58:10 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:58:10 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:58:10 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:58:10 - werkzeug - WARNING -  * Debugger is active!
+2026-02-26 17:58:10 - werkzeug - INFO -  * Debugger PIN: 132-769-327
+2026-02-26 17:59:01 - __main__ - INFO - Index page accessed
+2026-02-26 17:59:01 - __main__ - INFO - Unauthenticated access to home page, redirecting to login
+2026-02-26 17:59:01 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:01] "[32mGET / HTTP/1.1[0m" 302 -
+2026-02-26 17:59:02 - __main__ - INFO - Login page accessed
+2026-02-26 17:59:02 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:02] "[36mGET /login HTTP/1.1[0m" 304 -
+2026-02-26 17:59:02 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:02] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:59:03 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:03] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:59:12 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:59:12 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:59:12 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:59:12 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.32.235:5000
+2026-02-26 17:59:12 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 17:59:12 - werkzeug - INFO -  * Restarting with stat
+2026-02-26 17:59:14 - __main__ - INFO - Starting application with development configuration
+2026-02-26 17:59:14 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 17:59:14 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 17:59:14 - werkzeug - WARNING -  * Debugger is active!
+2026-02-26 17:59:14 - werkzeug - INFO -  * Debugger PIN: 132-769-327
+2026-02-26 17:59:21 - __main__ - INFO - Login page accessed
+2026-02-26 17:59:21 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:21] "GET /login HTTP/1.1" 200 -
+2026-02-26 17:59:21 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:21] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 17:59:21 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:21] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 17:59:21 - __main__ - WARNING - 404 error: http://localhost:5000/favicon.ico
+2026-02-26 17:59:21 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 17:59:21] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-02-26 18:06:54 - __main__ - INFO - Starting application with development configuration
+2026-02-26 18:06:54 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 18:06:54 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 18:06:54 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.32.235:5000
+2026-02-26 18:06:54 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 18:06:54 - werkzeug - INFO -  * Restarting with stat
+2026-02-26 18:06:56 - __main__ - INFO - Starting application with development configuration
+2026-02-26 18:06:56 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-26 18:06:56 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-26 18:06:56 - werkzeug - WARNING -  * Debugger is active!
+2026-02-26 18:06:56 - werkzeug - INFO -  * Debugger PIN: 132-769-327
+2026-02-26 18:09:38 - __main__ - INFO - Index page accessed
+2026-02-26 18:09:38 - __main__ - INFO - Unauthenticated access to home page, redirecting to login
+2026-02-26 18:09:38 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:38] "[32mGET / HTTP/1.1[0m" 302 -
+2026-02-26 18:09:38 - __main__ - INFO - Login page accessed
+2026-02-26 18:09:38 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:38] "[36mGET /login HTTP/1.1[0m" 304 -
+2026-02-26 18:09:38 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:38] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 18:09:39 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:39] "GET /api/auth/check_session HTTP/1.1" 200 -
+2026-02-26 18:09:39 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:39] "GET /js/enhanced-utils.js HTTP/1.1" 200 -
+2026-02-26 18:09:40 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:40] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-02-26 18:09:45 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:45] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-26 18:09:46 - __main__ - INFO - Index page accessed
+2026-02-26 18:09:46 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:46] "GET / HTTP/1.1" 200 -
+2026-02-26 18:09:47 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:47] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 18:09:47 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:47] "[36mGET /js/enhanced-utils.js HTTP/1.1[0m" 304 -
+2026-02-26 18:09:47 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:47] "GET /api/auth/check_session HTTP/1.1" 200 -
+2026-02-26 18:09:47 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 18:09:47] "GET /api/auth/check_session HTTP/1.1" 200 -
+2026-02-27 09:29:00 - __main__ - INFO - Starting application with development configuration
+2026-02-27 09:29:00 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-27 09:29:00 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-27 09:29:00 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.32.235:5000
+2026-02-27 09:29:00 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-27 09:29:00 - werkzeug - INFO -  * Restarting with stat
+2026-02-27 09:29:02 - __main__ - INFO - Starting application with development configuration
+2026-02-27 09:29:02 - __main__ - INFO - Database URI: sqlite:///app.db
+2026-02-27 09:29:02 - __main__ - INFO - Server starting on http://localhost:5000
+2026-02-27 09:29:02 - werkzeug - WARNING -  * Debugger is active!
+2026-02-27 09:29:02 - werkzeug - INFO -  * Debugger PIN: 132-769-327

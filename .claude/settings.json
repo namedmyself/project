@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import sys; sys.path.insert\\(0, ''.''\\); from backend.models.user import User; print\\(''User model imported successfully''\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, ''.''\\); from backend.modules.image_preprocess import ImagePreprocessor; print\\(''ImagePreprocessor imported successfully''\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, ''.''\\); from backend.modules.feature_extraction import FeatureExtractor; print\\(''FeatureExtractor imported successfully''\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, ''.''\\); from backend.modules.homomorphic_encryption import HomomorphicEncryption; print\\(''HomomorphicEncryption imported successfully''\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, ''.''\\); from backend.modules.encrypted_classification import EncryptedDomainClassifier; print\\(''EncryptedDomainClassifier imported successfully''\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, ''.''\\); from backend.modules.performance_evaluation import PerformanceEvaluator; print\\(''PerformanceEvaluator imported successfully''\\)\")",
+      "Bash(python -c \"from backend.modules.performance_evaluation import PerformanceEvaluator; print\\(''PerformanceEvaluator imported successfully''\\)\")",
+      "Bash(python -c \"from backend import create_app; print\\(''Flask app creation module imported successfully''\\)\")",
+      "Bash(python functional_test.py)",
+      "Bash(python -c \"import tenseal as ts; print\\(dir\\(ts\\)\\)\")",
+      "Bash(python -c \"import tenseal as ts; print\\(ts.SCHEMA_TYPE\\)\")",
+      "Bash(python -c \"import tenseal as ts; ctx = ts.context\\(ts.SCHEME_TYPE.BFV, 4096, [27, 27, 27, 54, 27, 27, 27]\\); print\\(''BFV context created successfully''\\)\")",
+      "Bash(python -c \"import tenseal as ts; help\\(ts.context\\)\")",
+      "Bash(python -c \":*)",
+      "Bash(python -c \"from backend.modules.homomorphic_encryption import HomomorphicEncryption; he = HomomorphicEncryption\\(scheme=''CKKS'', poly_mod_degree=4096\\); print\\(''HomomorphicEncryption initialized successfully''\\)\")",
+      "Bash(python system_validation.py)",
+      "Bash(tasklist)",
+      "Bash(findstr \"python.exe\")",
+      "Bash(python quick_test.py)",
+      "Bash(pkill -f \"python.*backend.run\")",
+      "Bash(taskkill /f /im python.exe)",
+      "Bash(python test_fixes.py)",
+      "Bash(python test_login.py)",
+      "Bash(python -c \"import flask, numpy, cv2, tenseal; print\\(''Required packages are available''\\)\")",
+      "Bash(python -c \"import sys; sys.path.append\\(''e:/project/industrial_image_he''\\); import flask, numpy, cv2, tenseal; print\\(''Required packages are available''\\)\")",
+      "Bash(python backend/run.py)",
+      "Bash(python -m backend.run)",
+      "Bash(curl http://localhost:5000/health)",
+      "Bash(curl -I http://localhost:5000/login)",
+      "Bash(curl -I http://localhost:5000/)",
+      "Bash(curl -X POST http://localhost:5000/api/auth/login -H \"Content-Type: application/json\" -d \"{\"\"username\"\":\"\"admin\"\",\"\"password\"\":\"\"admin123\"\"}\")",
+      "Bash(curl -X GET http://localhost:5000/api/auth/check_session)"
+    ]
+  }
+}

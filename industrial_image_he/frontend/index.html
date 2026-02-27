@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业图像同态加密分类系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .result-panel {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px 2px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .image-preview {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .image-item {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .image-item img {
+            max-width: 100%;
+            max-height: 200px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .results-container {
+            margin-top: 20px;
+        }
+
+        .result-section {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            color: #e74c3c;
+            background: #fdeded;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .success-message {
+            color: #27ae60;
+            background: #eafaf1;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .chart-container {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .chart-container img {
+            max-width: 100%;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        .classification-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .result-card {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .result-card h4 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: #e9ecef;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 增强样式 */
+        .progress-container {
+            width: 100%;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-low {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+        }
+
+        .progress-medium {
+            background: linear-gradient(90deg, #f39c12, #d35400);
+        }
+
+        .progress-high {
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .card-content {
+            margin: 10px 0;
+        }
+
+        .collapse-btn {
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            float: right;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>工业图像同态加密分类系统</h1>
+            <button class="logout-btn" onclick="handleLogout()">登出</button>
+        </div>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <h3 class="panel-title">系统控制面板</h3>
+
+                <!-- 消息显示区域 -->
+                <div id="messageContainer"></div>
+
+                <!-- 图像上传区 -->
+                <div class="form-group">
+                    <label>图像上传</label>
+                    <input type="file" id="imageUpload" accept="image/*" multiple>
+                    <small>支持JPG, PNG, BMP, TIFF格式，可多选（最大10MB）</small>
+                </div>
+
+                <!-- 参数选择区 -->
+                <div class="form-group">
+                    <label>加密方案</label>
+                    <select id="encryptionScheme">
+                        <option value="BFV">BFV (整数运算)</option>
+                        <option value="CKKS" selected>CKKS (浮点运算)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>特征类型</label>
+                    <select id="featureType">
+                        <option value="hog" selected>HOG (方向梯度直方图)</option>
+                        <option value="simple_sift">优化SIFT (尺度不变特征)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>分类算法</label>
+                    <select id="classifierType">
+                        <option value="logistic" selected>Logistic Regression</option>
+                        <option value="svm">SVM (支持向量机)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>PCA降维维度</label>
+                    <input type="number" id="pcaDimension" value="50" min="1" max="500">
+                </div>
+
+                <!-- 功能触发区 -->
+                <div class="form-group">
+                    <label>功能操作</label>
+                    <br>
+                    <button class="btn" onclick="runFullProcess()" id="fullProcessBtn">一键全流程</button>
+                    <button class="btn" onclick="preprocessImage()" id="preprocessBtn">预处理</button>
+                    <button class="btn" onclick="extractFeatures()" id="featureBtn">特征提取</button>
+                    <button class="btn" onclick="performClassification()" id="classifyBtn">分类计算</button>
+                </div>
+
+                <!-- 进度条 -->
+                <div class="form-group">
+                    <label>处理进度</label>
+                    <div class="progress-container">
+                        <div id="progressBar" class="progress-bar progress-medium" style="width: 0%;">0%</div>
+                    </div>
+                    <div id="progressMessage">准备就绪</div>
+                </div>
+
+                <!-- 数据导出区 -->
+                <div class="form-group">
+                    <label>数据导出</label>
+                    <br>
+                    <button class="btn" onclick="exportResults()">导出结果</button>
+                    <button class="btn" onclick="exportPerformance()">性能报告</button>
+                </div>
+            </div>
+
+            <div class="result-panel">
+                <h3 class="panel-title">结果展示面板</h3>
+
+                <!-- 图像预览区 -->
+                <div id="imagePreviewSection" class="result-section" style="display:none;">
+                    <h4>图像预览</h4>
+                    <div class="image-preview" id="imagePreviewContainer"></div>
+                </div>
+
+                <!-- 特征和分类结果显示区 -->
+                <div id="resultsContainer" class="results-container">
+                    <!-- 结果将动态插入到这里 -->
+                </div>
+
+                <!-- 性能可视化区 -->
+                <div id="performanceChart" class="result-section" style="display:none;">
+                    <h4>性能可视化</h4>
+                    <div class="chart-container">
+                        <img id="performanceChartImg" src="" alt="性能图表">
+                    </div>
+                </div>
+
+                <!-- 加载状态 -->
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>处理中，请稍候...</p>
+                </div>
+
+                <!-- 错误消息 -->
+                <div id="errorMessage" class="error-message" style="display:none;"></div>
+
+                <!-- 成功消息 -->
+                <div id="successMessage" class="success-message" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/enhanced-utils.js"></script>
+    <script>
+        // 全局变量
+        let uploadedImages = [];
+        let processedImages = [];
+        let extractedFeatures = [];
+        let currentProcess = null; // 当前正在执行的过程
+
+        // 页面加载时检查会话
+        document.addEventListener('DOMContentLoaded', async function() {
+            const isValid = await enhancedSessionManager.validateAndRedirect('/login');
+            if (!isValid) {
+                EnhancedUIManager.showMessage('会话验证失败，请重新登录', 'error');
+            }
+        });
+
+        // 登出功能
+        async function handleLogout() {
+            await enhancedSessionManager.logout();
+        }
+
+        // 图片上传事件监听
+        document.getElementById('imageUpload').addEventListener('change', async function(e) {
+            const files = Array.from(e.target.files);
+
+            // 验证每个文件
+            for (const file of files) {
+                const validation = industrialImageProcessor.validateImageFile(file);
+                if (!validation.valid) {
+                    EnhancedUIManager.showMessage(`文件验证失败: ${validation.error}`, 'error');
+                    return;
+                }
+            }
+
+            if (files.length > 0) {
+                uploadedImages = files;
+
+                // 显示加载状态
+                EnhancedUIManager.showLoading('imagePreviewContainer', '正在加载图像预览...');
+
+                try {
+                    // 处理并显示图像预览
+                    await showImagePreviews(files);
+
+                    // 隐藏加载状态
+                    EnhancedUIManager.hideLoading('imagePreviewContainer');
+
+                    EnhancedUIManager.showMessage(`已加载 ${files.length} 张图像`, 'success');
+                } catch (error) {
+                    EnhancedUIManager.hideLoading('imagePreviewContainer');
+                    EnhancedUIManager.showMessage(`加载图像预览失败: ${error.message}`, 'error');
+                }
+            }
+        });
+
+        // 显示图片预览
+        async function showImagePreviews(files) {
+            const container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = '';
+
+            for (const file of files) {
+                try {
+                    // 使用工业图像处理器来处理文件
+                    const processedFile = await industrialImageProcessor.preprocessIndustrialImage(file);
+
+                    const div = document.createElement('div');
+                    div.className = 'image-item';
+                    div.innerHTML = `
+                        <img src="data:image/jpeg;base64,${processedFile.base64}" alt="预览图">
+                        <p>${file.name}</p>
+                        <small>(${(file.size / (1024*1024)).toFixed(2)} MB)</small>
+                    `;
+                    container.appendChild(div);
+                } catch (error) {
+                    console.error(`处理文件 ${file.name} 时出错:`, error);
+                    const div = document.createElement('div');
+                    div.className = 'image-item';
+                    div.innerHTML = `
+                        <div style="border: 2px dashed #ccc; padding: 20px; text-align: center; color: #666;">
+                            <p>❌ ${file.name}</p>
+                            <small>加载失败</small>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                }
+            }
+
+            document.getElementById('imagePreviewSection').style.display = 'block';
+        }
+
+        // 图像预处理
+        async function preprocessImage() {
+            if (uploadedImages.length === 0) {
+                EnhancedUIManager.showMessage('请先上传图像', 'error');
+                return;
+            }
+
+            // 检查是否有正在运行的进程
+            if (currentProcess) {
+                EnhancedUIManager.showMessage('已有进程在运行，请等待完成或取消当前进程', 'error');
+                return;
+            }
+
+            currentProcess = 'preprocessing';
+            EnhancedUIManager.setButtonState('preprocessBtn', true, true);
+            EnhancedUIManager.updateProgressBar('progressBar', 10, '开始预处理...');
+
+            try {
+                processedImages = [];
+                const resultsContainer = document.getElementById('resultsContainer');
+
+                for (let i = 0; i < uploadedImages.length; i++) {
+                    const file = uploadedImages[i];
+                    const progress = ((i + 1) / uploadedImages.length) * 100;
+                    EnhancedUIManager.updateProgressBar('progressBar', progress, `预处理图像 ${i + 1}/${uploadedImages.length}`);
+
+                    try {
+                        // 使用增强的图像处理器
+                        const processedFile = await industrialImageProcessor.preprocessIndustrialImage(file);
+                        const imageData = processedFile.base64;
+
+                        // 发送到后端进行预处理
+                        const response = await apiClient.post('/api/image_process/preprocess', {
+                            image_data: `data:image/jpeg;base64,${imageData}`,
+                            target_size: [224, 224],
+                            grayscale: true
+                        });
+
+                        if (response.success) {
+                            processedImages.push({
+                                original: `data:image/jpeg;base64,${imageData}`,
+                                processed: response.processed_image,
+                                filename: file.name,
+                                info: response.info
+                            });
+
+                            // 显示预处理结果
+                            const resultDiv = EnhancedUIManager.createResultCard(
+                                `预处理结果 - ${file.name}`,
+                                `
+                                <div class="image-preview">
+                                    <div class="image-item">
+                                        <h5>原始图像</h5>
+                                        <img src="${processedFile.base64 ? `data:image/jpeg;base64,${processedFile.base64}` : processedFile.url}" alt="原始图像" style="max-height: 150px;">
+                                    </div>
+                                    <div class="image-item">
+                                        <h5>预处理后</h5>
+                                        <img src="${response.processed_image}" alt="预处理后图像" style="max-height: 150px;">
+                                    </div>
+                                </div>
+                                <p><strong>原尺寸:</strong> ${response.info.original_shape.join('×')}</p>
+                                <p><strong>处理后尺寸:</strong> ${response.info.processed_shape.join('×')}</p>
+                                <p><strong>目标尺寸:</strong> ${response.info.target_size.join('×')}</p>
+                                `,
+                                '',
+                                `preprocess-result-${i}`
+                            );
+                            resultsContainer.appendChild(resultDiv);
+
+                            EnhancedUIManager.showMessage(`预处理 ${file.name} 完成`, 'success', 2000);
+                        } else {
+                            throw new Error(response.message || '预处理失败');
+                        }
+                    } catch (error) {
+                        console.error(`预处理图像 ${file.name} 时出错:`, error);
+                        EnhancedUIManager.showMessage(`预处理 ${file.name} 失败: ${error.message}`, 'error');
+                    }
+                }
+
+                EnhancedUIManager.showMessage(`成功预处理 ${processedImages.length} 张图像`, 'success');
+                EnhancedUIManager.updateProgressBar('progressBar', 100, '预处理完成！');
+            } catch (error) {
+                console.error('Preprocessing error:', error);
+                EnhancedUIManager.showMessage(`预处理失败: ${error.message}`, 'error');
+            } finally {
+                currentProcess = null;
+                EnhancedUIManager.setButtonState('preprocessBtn', false);
+                EnhancedUIManager.updateProgressBar('progressBar', 0, '准备就绪');
+            }
+        }
+
+        // 特征提取
+        async function extractFeatures() {
+            if (processedImages.length === 0) {
+                EnhancedUIManager.showMessage('请先进行图像预处理', 'error');
+                return;
+            }
+
+            // 检查是否有正在运行的进程
+            if (currentProcess) {
+                EnhancedUIManager.showMessage('已有进程在运行，请等待完成或取消当前进程', 'error');
+                return;
+            }
+
+            currentProcess = 'feature_extraction';
+            EnhancedUIManager.setButtonState('featureBtn', true, true);
+            EnhancedUIManager.updateProgressBar('progressBar', 10, '开始特征提取...');
+
+            try {
+                extractedFeatures = [];
+                const featureType = document.getElementById('featureType').value;
+                const pcaDimension = parseInt(document.getElementById('pcaDimension').value);
+                const resultsContainer = document.getElementById('resultsContainer');
+
+                for (let i = 0; i < processedImages.length; i++) {
+                    const imgData = processedImages[i];
+                    const progress = ((i + 1) / processedImages.length) * 100;
+                    EnhancedUIManager.updateProgressBar('progressBar', progress, `提取特征 ${i + 1}/${processedImages.length}`);
+
+                    try {
+                        const response = await apiClient.post('/api/feature_extract/extract_feature', {
+                            image_data: imgData.processed,
+                            feature_type: featureType,
+                            pca_dimension: pcaDimension
+                        });
+
+                        if (response.success) {
+                            // 使用特征处理器分析特征
+                            const featureAnalysis = IndustrialFeatureProcessor.analyzeFeatures(response.features);
+                            const encryptionSuitability = IndustrialFeatureProcessor.evaluateEncryptionSuitability(response.features);
+
+                            extractedFeatures.push({
+                                features: response.features,
+                                filename: imgData.filename,
+                                info: response.info,
+                                analysis: featureAnalysis,
+                                encryptionSuitability: encryptionSuitability
+                            });
+
+                            // 显示特征提取结果
+                            const resultDiv = EnhancedUIManager.createResultCard(
+                                `特征提取结果 - ${imgData.filename}`,
+                                `
+                                <p><strong>特征维度:</strong> ${response.info.original_feature_dim || response.features.length} -> ${response.info.final_feature_dim || 'N/A'}</p>
+                                <p><strong>特征类型:</strong> ${response.info.feature_type || featureType}</p>
+                                <p><strong>特征质量:</strong> ${featureAnalysis.isValid ? '✅ 良好' : '❌ 有问题'}</p>
+                                <p><strong>加密适配性:</strong> ${encryptionSuitability.suitable ? '✅ 适合' : '❌ 不适合'} (得分: ${(encryptionSuitability.score * 100).toFixed(1)})</p>
+                                <p><strong>特征向量预览:</strong> ${IndustrialFeatureProcessor.formatFeatures(response.features)}</p>
+
+                                <details style="margin-top: 10px;">
+                                    <summary>详细统计信息</summary>
+                                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; max-height: 200px; overflow-y: auto;">${JSON.stringify(featureAnalysis.statistics, null, 2)}</pre>
+                                </details>
+                                `,
+                                '',
+                                `feature-result-${i}`
+                            );
+                            resultsContainer.appendChild(resultDiv);
+
+                            EnhancedUIManager.showMessage(`提取 ${imgData.filename} 特征完成`, 'success', 2000);
+                        } else {
+                            throw new Error(response.message || '特征提取失败');
+                        }
+                    } catch (error) {
+                        console.error(`提取图像 ${imgData.filename} 特征时出错:`, error);
+                        EnhancedUIManager.showMessage(`提取 ${imgData.filename} 特征失败: ${error.message}`, 'error');
+                    }
+                }
+
+                EnhancedUIManager.showMessage(`成功提取 ${extractedFeatures.length} 张图像的特征`, 'success');
+                EnhancedUIManager.updateProgressBar('progressBar', 100, '特征提取完成！');
+            } catch (error) {
+                console.error('Feature extraction error:', error);
+                EnhancedUIManager.showMessage(`特征提取失败: ${error.message}`, 'error');
+            } finally {
+                currentProcess = null;
+                EnhancedUIManager.setButtonState('featureBtn', false);
+                EnhancedUIManager.updateProgressBar('progressBar', 0, '准备就绪');
+            }
+        }
+
+        // 分类计算
+        async function performClassification() {
+            if (extractedFeatures.length === 0) {
+                EnhancedUIManager.showMessage('请先提取特征', 'error');
+                return;
+            }
+
+            // 检查是否有正在运行的进程
+            if (currentProcess) {
+                EnhancedUIManager.showMessage('已有进程在运行，请等待完成或取消当前进程', 'error');
+                return;
+            }
+
+            currentProcess = 'classification';
+            EnhancedUIManager.setButtonState('classifyBtn', true, true);
+            EnhancedUIManager.updateProgressBar('progressBar', 10, '开始分类计算...');
+
+            try {
+                // 准备训练和测试数据
+                if (extractedFeatures.length < 2) {
+                    EnhancedUIManager.showMessage('需要至少2张图像才能进行分类演示', 'error');
+                    return;
+                }
+
+                const splitIndex = Math.max(1, Math.floor(extractedFeatures.length * 0.7));
+                const X_train = extractedFeatures.slice(0, splitIndex).map(item => item.features);
+                const X_test = extractedFeatures.slice(splitIndex).map(item => item.features);
+
+                // 创建模拟标签（在实际应用中，这些应该是真实的标签）
+                const y_train = Array(X_train.length).fill(0).map((_, idx) => idx % 2); // 交替标签
+                const y_test = Array(X_test.length).fill(0).map((_, idx) => idx % 2);   // 交替标签
+
+                const classifierType = document.getElementById('classifierType').value;
+                const heScheme = document.getElementById('encryptionScheme').value;
+                const resultsContainer = document.getElementById('resultsContainer');
+
+                EnhancedUIManager.updateProgressBar('progressBar', 30, '训练模型中...');
+
+                // 训练分类器
+                const trainResponse = await apiClient.post('/api/classification/train', {
+                    X_train: X_train,
+                    y_train: y_train,
+                    classifier_type: classifierType,
+                    he_scheme: heScheme
+                });
+
+                if (!trainResponse.success) {
+                    throw new Error(trainResponse.message || '模型训练失败');
+                }
+
+                EnhancedUIManager.updateProgressBar('progressBar', 60, '进行预测中...');
+
+                // 进行明文域预测
+                const predictResponse = await apiClient.post('/api/classification/predict', {
+                    X_test: X_test,
+                    mode: 'plaintext',
+                    classifier_type: classifierType
+                });
+
+                if (!predictResponse.success) {
+                    throw new Error(predictResponse.message || '分类预测失败');
+                }
+
+                EnhancedUIManager.updateProgressBar('progressBar', 80, '密文域计算中...');
+
+                // 进行加密域预测
+                const encPredictResponse = await apiClient.post('/api/classification/predict', {
+                    X_test: X_test,
+                    mode: 'encrypted',
+                    classifier_type: classifierType
+                });
+
+                let encPredictResult = null;
+                if (encPredictResponse.success) {
+                    encPredictResult = encPredictResponse;
+                } else {
+                    console.warn('密文域预测失败:', encPredictResponse.message);
+                    encPredictResult = null;
+                }
+
+                // 显示分类结果
+                let contentHTML = `
+                    <h4>分类结果对比</h4>
+                    <div class="classification-results">
+                        <div class="result-card">
+                            <h4>明文域分类</h4>
+                            <div class="result-value">${predictResponse.predictions[0]}</div>
+                            <p>预测标签: ${predictResponse.predictions.join(', ')}</p>
+                            <p>耗时: ${(predictResponse.info.prediction_time * 1000).toFixed(2)}ms</p>
+                        </div>
+                `;
+
+                if (encPredictResult) {
+                    contentHTML += `
+                        <div class="result-card">
+                            <h4>密文域分类</h4>
+                            <div class="result-value">${encPredictResult.predictions[0]}</div>
+                            <p>预测标签: ${encPredictResult.predictions.join(', ')}</p>
+                            <p>耗时: ${(encPredictResult.info.prediction_time * 1000).toFixed(2)}ms</p>
+                        </div>
+                    `;
+                } else {
+                    contentHTML += `
+                        <div class="result-card">
+                            <h4>密文域分类</h4>
+                            <div class="result-value">N/A</div>
+                            <p>密文预测不可用</p>
+                            <p>可能原因: 计算复杂度高或参数不支持</p>
+                        </div>
+                    `;
+                }
+
+                contentHTML += `
+                    </div>
+                    <p><strong>加密方案:</strong> ${heScheme}</p>
+                    <p><strong>分类算法:</strong> ${classifierType.toUpperCase()}</p>
+                `;
+
+                const resultDiv = EnhancedUIManager.createResultCard(
+                    '分类计算结果',
+                    contentHTML,
+                    '',
+                    'classification-result'
+                );
+                resultsContainer.appendChild(resultDiv);
+
+                // 性能评估
+                EnhancedUIManager.updateProgressBar('progressBar', 90, '性能评估中...');
+
+                const evalResponse = await apiClient.post('/api/evaluation/evaluate', {
+                    X_test: X_test,
+                    y_true: y_test,
+                    classifier_type: classifierType
+                });
+
+                if (evalResponse.success) {
+                    const evalDiv = EnhancedUIManager.createResultCard(
+                        '性能评估结果',
+                        `
+                        <p><strong>明文域准确率:</strong> ${(evalResponse.evaluation_results.plaintext_performance.accuracy * 100).toFixed(2)}%</p>
+                        <p><strong>明文域精确率:</strong> ${(evalResponse.evaluation_results.plaintext_performance.precision * 100).toFixed(2)}%</p>
+                        <p><strong>明文域召回率:</strong> ${(evalResponse.evaluation_results.plaintext_performance.recall * 100).toFixed(2)}%</p>
+                        <p><strong>明文域F1分数:</strong> ${(evalResponse.evaluation_results.plaintext_performance.f1_score * 100).toFixed(2)}%</p>
+                        <p><strong>明文预测耗时:</strong> ${(evalResponse.evaluation_results.plaintext_performance.prediction_time * 1000).toFixed(2)}ms</p>
+
+                        ${evalResponse.evaluation_results.encrypted_performance ? `
+                        <p><strong>密文域准确率:</strong> ${(evalResponse.evaluation_results.encrypted_performance.accuracy * 100).toFixed(2)}%</p>
+                        <p><strong>密文域精确率:</strong> ${(evalResponse.evaluation_results.encrypted_performance.precision * 100).toFixed(2)}%</p>
+                        <p><strong>密文域召回率:</strong> ${(evalResponse.evaluation_results.encrypted_performance.recall * 100).toFixed(2)}%</p>
+                        <p><strong>密文域F1分数:</strong> ${(evalResponse.evaluation_results.encrypted_performance.f1_score * 100).toFixed(2)}%</p>
+                        <p><strong>密文预测耗时:</strong> ${(evalResponse.evaluation_results.encrypted_performance.prediction_time * 1000).toFixed(2)}ms</p>
+                        ` : '<p><strong>密文域性能:</strong> 密文预测不可用</p>'}
+
+                        <p><strong>准确率差异:</strong> ${(evalResponse.evaluation_results.comparison.accuracy_difference * 100).toFixed(2)}%</p>
+                        <p><strong>方法匹配率:</strong> ${(evalResponse.evaluation_results.comparison.match_rate_between_methods * 100).toFixed(2)}%</p>
+                        `,
+                        '',
+                        'performance-result'
+                    );
+                    resultsContainer.appendChild(evalDiv);
+                }
+
+                EnhancedUIManager.showMessage('分类计算完成', 'success');
+                EnhancedUIManager.updateProgressBar('progressBar', 100, '分类计算完成！');
+            } catch (error) {
+                console.error('Classification error:', error);
+                EnhancedUIManager.showMessage(`分类计算失败: ${error.message}`, 'error');
+            } finally {
+                currentProcess = null;
+                EnhancedUIManager.setButtonState('classifyBtn', false);
+                EnhancedUIManager.updateProgressBar('progressBar', 0, '准备就绪');
+            }
+        }
+
+        // 一键全流程
+        async function runFullProcess() {
+            if (uploadedImages.length === 0) {
+                EnhancedUIManager.showMessage('请先上传图像', 'error');
+                return;
+            }
+
+            // 检查是否有正在运行的进程
+            if (currentProcess) {
+                EnhancedUIManager.showMessage('已有进程在运行，请等待完成或取消当前进程', 'error');
+                return;
+            }
+
+            try {
+                EnhancedUIManager.showMessage('开始执行全流程...', 'info');
+
+                await preprocessImage();
+                if (currentProcess === null) return; // 用户可能取消了操作
+
+                await new Promise(resolve => setTimeout(resolve, 1000)); // 等待1秒
+                if (currentProcess === null) return;
+
+                await extractFeatures();
+                if (currentProcess === null) return;
+
+                await new Promise(resolve => setTimeout(resolve, 1000)); // 等待1秒
+                if (currentProcess === null) return;
+
+                await performClassification();
+
+                EnhancedUIManager.showMessage('全流程执行完成！', 'success');
+            } catch (error) {
+                EnhancedUIManager.showMessage(`全流程执行失败: ${error.message}`, 'error');
+            }
+        }
+
+        // 导出结果
+        async function exportResults() {
+            EnhancedUIManager.showLoading('resultsContainer', '正在导出结果...');
+            try {
+                // 构建结果数据
+                const exportData = {
+                    timestamp: new Date().toISOString(),
+                    imageCount: uploadedImages.length,
+                    processedCount: processedImages.length,
+                    featureCount: extractedFeatures.length,
+                    uploadedFiles: uploadedImages.map(f => f.name),
+                    processedImages: processedImages.map(img => ({
+                        filename: img.filename,
+                        originalShape: img.info?.original_shape,
+                        processedShape: img.info?.processed_shape
+                    })),
+                    features: extractedFeatures.map(feat => ({
+                        filename: feat.filename,
+                        dimension: feat.info?.original_feature_dim,
+                        quality: feat.analysis?.isValid,
+                        encryptionSuitable: feat.encryptionSuitability?.suitable
+                    }))
+                };
+
+                // 创建并下载文件
+                const dataStr = JSON.stringify(exportData, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+                const exportLink = document.createElement('a');
+                exportLink.setAttribute('href', dataUri);
+                exportLink.setAttribute('download', `industrial_image_analysis_${new Date().toISOString().split('T')[0]}.json`);
+                document.body.appendChild(exportLink);
+                exportLink.click();
+                document.body.removeChild(exportLink);
+
+                EnhancedUIManager.showMessage('结果导出成功', 'success');
+            } catch (error) {
+                EnhancedUIManager.showMessage(`结果导出失败: ${error.message}`, 'error');
+            } finally {
+                EnhancedUIManager.hideLoading('resultsContainer');
+            }
+        }
+
+        // 导出性能报告
+        async function exportPerformance() {
+            EnhancedUIManager.showLoading('resultsContainer', '正在生成性能报告...');
+            try {
+                // 模拟生成性能报告
+                const performanceReport = {
+                    timestamp: new Date().toISOString(),
+                    systemInfo: {
+                        userAgent: navigator.userAgent,
+                        platform: navigator.platform,
+                        hardwareConcurrency: navigator.hardwareConcurrency
+                    },
+                    performanceMetrics: {
+                        avgPreprocessingTime: processedImages.length > 0 ?
+                            (processedImages.reduce((sum, img) => sum + (img.info?.processing_time || 0), 0) / processedImages.length).toFixed(3) : 0,
+                        avgFeatureExtractionTime: extractedFeatures.length > 0 ?
+                            (extractedFeatures.reduce((sum, feat) => sum + (feat.info?.extraction_time || 0), 0) / extractedFeatures.length).toFixed(3) : 0,
+                        featureDimensions: extractedFeatures.map(f => f.info?.final_feature_dim || f.features.length),
+                        encryptionSuitability: extractedFeatures.map(f => f.encryptionSuitability?.score || 0)
+                    }
+                };
+
+                // 创建并下载文件
+                const dataStr = JSON.stringify(performanceReport, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+                const exportLink = document.createElement('a');
+                exportLink.setAttribute('href', dataUri);
+                exportLink.setAttribute('download', `performance_report_${new Date().toISOString().split('T')[0]}.json`);
+                document.body.appendChild(exportLink);
+                exportLink.click();
+                document.body.removeChild(exportLink);
+
+                EnhancedUIManager.showMessage('性能报告导出成功', 'success');
+            } catch (error) {
+                EnhancedUIManager.showMessage(`性能报告生成失败: ${error.message}`, 'error');
+            } finally {
+                EnhancedUIManager.hideLoading('resultsContainer');
+            }
+        }
+
+        // 全局错误处理
+        window.addEventListener('error', function(event) {
+            if (event.error.message.includes('NetworkError') || event.error.message.includes('Failed to fetch')) {
+                EnhancedUIManager.showMessage('网络连接失败，请检查后端服务是否运行', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
